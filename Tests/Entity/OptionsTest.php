@@ -31,6 +31,7 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
      * @param mixed $quantity
      * @param int   $check
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('quantityProvider')]
     public function testQuantity($quantity, $check): void
     {
         $this->_object->setQuantity($quantity);
@@ -53,6 +54,7 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
      * @param string $key
      * @param mixed  $value
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('optionProvider')]
     public function testOption($key, $value): void
     {
         $this->_object->{$key} = $value;

@@ -54,14 +54,13 @@ class GeneratorControllerTest extends KernelTestCase
     {
         $reflection = new \ReflectionClass(get_class($object));
         $method = $reflection->getMethod($methodName);
-        $method->setAccessible(true);
 
         return $method->invokeArgs($object, $parameters);
     }
 
     public function testGetPasswordGeneratorException(): void
     {
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $container
             ->method('get')
@@ -94,6 +93,7 @@ class GeneratorControllerTest extends KernelTestCase
      * @param string $mode
      * @param string $check
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('modeProvider')]
     public function testGetMode($mode, $check): void
     {
         $request = new \Symfony\Component\HttpFoundation\Request(['mode' => $mode]);
@@ -119,6 +119,7 @@ class GeneratorControllerTest extends KernelTestCase
      * @param string $mode
      * @param string $check
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('nullModeProvider')]
     public function testGetModeNull($mode, $check): void
     {
         $request = new \Symfony\Component\HttpFoundation\Request(['mode' => $mode]);

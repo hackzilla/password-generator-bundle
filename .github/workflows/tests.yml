@@ -1,0 +1,49 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: PHP ${{ matrix.php }} / Symfony ${{ matrix.symfony }} / ${{ matrix.dependencies }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {php: '8.2', symfony: '7.4', dependencies: lowest}
+          - {php: '8.2', symfony: '7.4', dependencies: highest}
+          - {php: '8.3', symfony: '7.4', dependencies: highest}
+          - {php: '8.4', symfony: '7.4', dependencies: highest}
+          - {php: '8.4', symfony: '8.2', dependencies: highest}
+          - {php: '8.5', symfony: '7.4', dependencies: highest}
+          - {php: '8.5', symfony: '8.2', dependencies: highest}
+          - {php: '8.6', symfony: '7.4', dependencies: highest}
+          - {php: '8.6', symfony: '8.2', dependencies: highest}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - name: Select Symfony version
+        run: |
+          composer require --no-update \
+            "symfony/framework-bundle:${{ matrix.symfony }}.*" \
+            "symfony/form:${{ matrix.symfony }}.*" \
+            "symfony/twig-bundle:${{ matrix.symfony }}.*" \
+            "symfony/serializer:${{ matrix.symfony }}.*"
+      - name: Install dependencies
+        run: |
+          if [ '${{ matrix.dependencies }}' = lowest ]; then
+            composer update --prefer-dist --prefer-lowest --prefer-stable --no-interaction --no-progress
+          else
+            composer update --prefer-dist --no-interaction --no-progress
+          fi
+      - run: make test
+      - run: make analyse

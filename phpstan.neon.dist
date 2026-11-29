@@ -1,0 +1,13 @@
+includes:
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon
+
+parameters:
+    level: 0
+    phpVersion: 80200
+    paths:
+        - Controller
+        - DependencyInjection
+        - Entity
+        - Exception
+        - Form
+        - HackzillaPasswordGeneratorBundle.php

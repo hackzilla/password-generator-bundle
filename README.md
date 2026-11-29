@@ -12,7 +12,7 @@ Simple multilingual bundle to add to any project. Available languages (Pull Requ
 Requirements
 ------------
 
-* PHP >= 8.1
+* PHP >= 8.2 (Symfony 8 requires PHP >= 8.4)
 * [hackzilla/password-generator](https://github.com/hackzilla/password-generator) ^1.3.0
 * Symfony ^7.0|^8.0
 
@@ -34,6 +34,8 @@ Version Matrix
 * Symfony 6.0 requires PHP v8.0.2+
 * Symfony 7.0 requires PHP v8.2+
 * Symfony 8.0 requires PHP v8.4+
+
+To use Symfony 6 or earlier, install the matching earlier bundle major from this table. The 7.x bundle continues to support Symfony 7 and 8.
 
 Installation
 ------------
@@ -95,17 +97,17 @@ framework:
 Migrating from v6
 -----------------
 
-Version 6 release is drops support for Symfony v6 and requires PHP >=8.1
+Version 7 drops support for Symfony 6 and requires PHP >=8.2. Stay on bundle 6.x for Symfony 6.
 
 Migrating from v5
 -----------------
 
-Version 6 release is drops support for Symfony v4 & v5 and requires PHP >=8.0.2
+Version 6 drops support for Symfony 4 and 5 and requires PHP >=8.0.2.
 
 Migrating from v4
 -----------------
 
-Version 5 release is just drops support for Symfony v3.
+Version 5 release just drops support for Symfony v3.
 
 Migrating from v3
 -----------------
@@ -134,6 +136,13 @@ Example Implementation
 ----------------------
 
 See [Password generator app](https://github.com/hackzilla/password-generator-app)
+
+Testing
+-------
+
+Run `composer update`, then `make test` and `make analyse` for the active PHP version.
+
+With Docker running, `make test-matrix` checks PHP 8.2–8.6 against Symfony 7.4 and 8.2. To check one combination, run `sh scripts/test-php-matrix.sh 8.5:8.2:highest` (replace the PHP and Symfony versions as needed). The matrix includes the lowest installable dependencies on PHP 8.2 and Symfony 7.4. Earlier Symfony 7 and 8 releases remain allowed by the package constraint, but Composer currently blocks some of their versions because of security advisories.
 
 
 Pull Requests
