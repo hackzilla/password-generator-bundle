@@ -28,7 +28,7 @@ for combination do
                 /src/Form /src/Resources /src/Tests /app/
             cp /src/HackzillaPasswordGeneratorBundle.php /src/composer.json \
                 /src/phpunit.xml.dist /src/phpstan.neon.dist /app/
-            curl -fsSL https://getcomposer.org/composer-stable.phar -o /tmp/composer.phar
+            curl --compressed -fsSL https://getcomposer.org/composer-stable.phar -o /tmp/composer.phar
             php /tmp/composer.phar require --no-update \
                 "symfony/framework-bundle:$SYMFONY_VERSION.*" \
                 "symfony/form:$SYMFONY_VERSION.*" \
